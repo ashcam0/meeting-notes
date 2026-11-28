@@ -1,0 +1,871 @@
+/* ==========================================================================
+   Design Tokens (Light & Dark)
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f8f7f5;
+  --bg-hover: #f2f0ec;
+  --text: #1c1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-text: #1d4ed8;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #111317;
+  --bg-subtle: #181b21;
+  --bg-hover: #1f232b;
+  --text: #e7e5e4;
+  --text-secondary: #a8a29e;
+  --text-muted: #78716c;
+  --border: #262a33;
+  --border-strong: #373c48;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-text: #93c5fd;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.12);
+  --header-bg: rgba(17, 19, 23, 0.88);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Site Header & Footer
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.is-home-page .site-header-inner {
+  max-width: 780px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.site-brand:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.site-brand-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: inline-block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: inline-block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+.site-main {
+  flex: 1;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.is-home-page .site-footer-inner {
+  max-width: 780px;
+}
+
+/* ==========================================================================
+   Home Page
+   ========================================================================== */
+
+.home-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem 2rem;
+}
+
+.home-header {
+  margin-bottom: 2rem;
+}
+
+.home-title {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.home-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.note-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.note-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.note-card-link {
+  display: block;
+  padding: 1.25rem 1.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.note-card-link:hover {
+  text-decoration: none;
+}
+
+.note-card-date {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.note-card-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  transition: color 0.15s ease;
+}
+
+.note-card:hover .note-card-title {
+  color: var(--accent);
+}
+
+.note-card-summary {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.empty-state {
+  padding: 2rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Note Page Shell & Controls
+   ========================================================================== */
+
+.note-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 2rem;
+}
+
+.note-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.35rem 0;
+}
+
+.back-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.copy-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-link-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.copy-link-btn .icon-check {
+  display: none;
+}
+
+.copy-link-btn.is-copied {
+  border-color: var(--success);
+  background-color: var(--success-soft);
+  color: var(--success);
+}
+
+.copy-link-btn.is-copied .icon-link {
+  display: none;
+}
+
+.copy-link-btn.is-copied .icon-check {
+  display: inline-block;
+}
+
+.note-header {
+  max-width: 720px;
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.meta-sep {
+  opacity: 0.6;
+}
+
+.note-title {
+  margin: 0 0 0.75rem;
+  font-size: 2.1rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.note-summary {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Note Layout & Table of Contents
+   ========================================================================== */
+
+.note-layout {
+  display: block;
+}
+
+.toc-mobile {
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-subtle);
+}
+
+.toc-mobile[hidden] {
+  display: none;
+}
+
+.toc-mobile-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toc-mobile-summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-chevron {
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.toc-mobile[open] .toc-chevron {
+  transform: rotate(180deg);
+}
+
+.toc-mobile .toc-nav {
+  padding: 0 1rem 0.9rem;
+  border-top: 1px solid var(--border);
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.toc-sidebar {
+  display: none;
+}
+
+.toc-heading {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0;
+}
+
+.toc-sidebar .toc-list {
+  padding-top: 0;
+  border-left: 1px solid var(--border);
+}
+
+.toc-item {
+  margin: 0;
+}
+
+.toc-link {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.toc-link:hover {
+  color: var(--text);
+  background-color: var(--bg-hover);
+  text-decoration: none;
+}
+
+.toc-item--h2 .toc-link {
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 0.45rem;
+}
+
+.toc-item--h2:first-child .toc-link {
+  margin-top: 0;
+}
+
+.toc-item--h3 .toc-link {
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+}
+
+.toc-sidebar .toc-link {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  padding: 0.28rem 0.6rem 0.28rem 0.8rem;
+}
+
+.toc-sidebar .toc-item--h3 .toc-link {
+  padding-left: 1.4rem;
+}
+
+.toc-sidebar .toc-link.is-active {
+  color: var(--accent-text);
+  border-left-color: var(--accent);
+  background-color: var(--accent-soft);
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .toc-mobile {
+    display: none;
+  }
+
+  .note-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 260px;
+    gap: 3.25rem;
+    align-items: stretch;
+  }
+
+  .toc-sidebar {
+    display: block;
+  }
+
+  .toc-sidebar[hidden] {
+    display: none;
+  }
+
+  .toc-sidebar-inner {
+    position: sticky;
+    top: 4.75rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+    scrollbar-width: thin;
+  }
+}
+
+/* ==========================================================================
+   Long-Form Note Typography
+   ========================================================================== */
+
+.note-content {
+  max-width: 720px;
+  font-size: 1.0625rem;
+  line-height: 1.74;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.note-content > *:first-child {
+  margin-top: 0;
+}
+
+.note-content h2,
+.note-content h3,
+.note-content h4 {
+  scroll-margin-top: 4.75rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.note-content h2 {
+  margin: 2.75rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.note-content > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.note-content h3 {
+  margin: 2rem 0 0.65rem;
+  font-size: 1.18rem;
+  font-weight: 650;
+}
+
+.note-content h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.note-content p {
+  margin: 0 0 1.15rem;
+}
+
+.note-content strong {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.note-content em {
+  font-style: italic;
+}
+
+.note-content ul,
+.note-content ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.note-content li {
+  margin-bottom: 0.55rem;
+}
+
+.note-content li > p {
+  margin-bottom: 0.5rem;
+}
+
+.note-content li > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Nested lists (including Q&A pairs) */
+.note-content ul ul,
+.note-content ol ul,
+.note-content ul ol,
+.note-content ol ol {
+  margin: 0.45rem 0 0.35rem;
+  padding-left: 1.15rem;
+  list-style: none;
+  border-left: 2px solid var(--border-strong);
+}
+
+.note-content ul ul > li,
+.note-content ol ul > li {
+  margin-bottom: 0.35rem;
+  color: var(--text-secondary);
+}
+
+.note-content ul ul > li strong,
+.note-content ol ul > li strong {
+  color: var(--text);
+}
+
+.note-content blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.note-content blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+.note-content code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.15em 0.38em;
+  border-radius: 4px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.note-content pre {
+  margin: 1.4rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  line-height: 1.55;
+}
+
+.note-content pre code {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.88rem;
+}
+
+.note-content hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.25rem 0;
+}
+
+.note-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.note-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.94rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.note-content th,
+.note-content td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.note-content th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Note Footer
+   ========================================================================== */
+
+.note-footer {
+  max-width: 720px;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.note-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.back-top-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.back-top-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Mobile Refinements
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .site-header-inner {
+    padding: 0.65rem 1rem;
+  }
+
+  .home-shell {
+    padding: 1.75rem 1rem 1.5rem;
+  }
+
+  .home-title {
+    font-size: 1.65rem;
+  }
+
+  .note-card-link {
+    padding: 1rem 1.1rem;
+  }
+
+  .note-card-title {
+    font-size: 1.1rem;
+  }
+
+  .note-shell {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .note-top-bar {
+    margin-bottom: 1.25rem;
+  }
+
+  .note-title {
+    font-size: 1.6rem;
+  }
+
+  .note-summary {
+    font-size: 0.98rem;
+  }
+
+  .note-content {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .note-content h2 {
+    font-size: 1.35rem;
+    margin-top: 2.25rem;
+  }
+
+  .note-content h3 {
+    font-size: 1.1rem;
+    margin-top: 1.6rem;
+  }
+
+  .note-content ul,
+  .note-content ol {
+    padding-left: 1.2rem;
+  }
+
+  .note-content ul ul,
+  .note-content ol ul {
+    padding-left: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .note-top-bar,
+  .note-footer,
+  .toc-mobile,
+  .toc-sidebar {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .note-shell,
+  .note-header,
+  .note-content {
+    max-width: none;
+    padding: 0;
+  }
+}
